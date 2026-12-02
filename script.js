@@ -245,6 +245,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (projectsToggle) {
       projectsToggle.classList.toggle("is-active", open);
       projectsToggle.setAttribute("aria-expanded", String(open));
+      projectsToggle.textContent = open ? "return" : "See selected projects";
     }
 
     projectsColumn?.setAttribute("aria-hidden", String(!open));
@@ -357,7 +358,8 @@ document.addEventListener("DOMContentLoaded", () => {
     return `${SNAPSHOT_SERVER}/${src}`;
   }
 
-
+  // Filenames use UTC timestamps. Format the capture in Oregon local time,
+  // accounting for daylight saving time automatically.
   const captureDateFormatter = new Intl.DateTimeFormat("en-US", {
     timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit"
   });
@@ -379,7 +381,8 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   }
 
-
+  // Open-Meteo: modelled daily snowfall (cm), displayed as inches.
+  // Historical reanalysis can lag by several days; recent dates use forecast data.
   const WEATHER_LAT = 45.3318;
   const WEATHER_LON = -121.7119;
   async function loadSnowfallForSnapshots(dates, records) {
@@ -423,7 +426,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const PAGE_SIZE = 6;
   let allSnapshotSources = [];
   let currentSnapshotPage = 1;
-  let snapshotImageMode = false;
+  let snapshotImageMode = true;
 
   const liveSnapshotCard = document.getElementById("live-snapshot-card");
   const liveDate = document.getElementById("live-date");
@@ -495,18 +498,14 @@ document.addEventListener("DOMContentLoaded", () => {
       snapshotPagination.appendChild(button);
     };
 
-    add("<<", Math.min(total, currentSnapshotPage + 10), currentSnapshotPage === total, "Back 10 weeks");
-
-add("Backward", currentSnapshotPage + 1, currentSnapshotPage === total, "Previous week");
-
-const separator = document.createElement("span");
-separator.textContent = "/";
-separator.setAttribute("aria-hidden", "true");
-snapshotPagination.appendChild(separator);
-
-add("Forward", currentSnapshotPage - 1, currentSnapshotPage === 1, "Next week");
-
-add(">>", Math.max(1, currentSnapshotPage - 10), currentSnapshotPage === 1, "Forward 10 weeks");
+    add("<", Math.min(total, currentSnapshotPage + 10), currentSnapshotPage === total, "Back 10 weeks");
+    add("Backward", currentSnapshotPage + 1, currentSnapshotPage === total, "Previous week");
+    const separator = document.createElement("span");
+    separator.textContent = "/";
+    separator.setAttribute("aria-hidden", "true");
+    snapshotPagination.appendChild(separator);
+    add("Forward", currentSnapshotPage - 1, currentSnapshotPage === 1, "Next week");
+    add(">", Math.max(1, currentSnapshotPage - 10), currentSnapshotPage === 1, "Forward 10 weeks");
   }
 
   function renderSnapshotArchive() {
@@ -602,7 +601,7 @@ add(">>", Math.max(1, currentSnapshotPage - 10), currentSnapshotPage === 1, "For
     }
   }
 
-
+  // Load archived snapshots automatically without a toggle.
   loadSnapshotArchive();
 
   function refreshDescriptionWebcam() {
@@ -825,11 +824,12 @@ add(">>", Math.max(1, currentSnapshotPage - 10), currentSnapshotPage === 1, "For
   setInterval(updateBackgroundColor, 1000);
   setInterval(fetchSunTimes, 60 * 60 * 1000);
 
-
+  // Single-page navigation. Hash URLs work with GitHub Pages on refresh.
   const descriptionView = document.getElementById("description-view");
   const mainView = document.getElementById("site-shell");
   function applyView() {
     const isDescription = window.location.hash === "#description";
+    if (isDescription && projectsOpen) setProjectsOpen(false);
     document.body.classList.toggle("view-description", isDescription);
     if (descriptionView) descriptionView.hidden = !isDescription;
     if (mainView) mainView.hidden = isDescription;
@@ -837,6 +837,10 @@ add(">>", Math.max(1, currentSnapshotPage - 10), currentSnapshotPage === 1, "For
     window.scrollTo(0, 0);
     if (isDescription && typeof refreshDescriptionWebcam === "function") refreshDescriptionWebcam();
   }
+  document.querySelector(".description-projects-toggle")?.addEventListener("click", () => {
+    window.location.hash = "home";
+    setProjectsOpen(true);
+  });
   window.addEventListener("hashchange", applyView);
   applyView();
 

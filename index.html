@@ -26,28 +26,53 @@
         <a class="highlight-blue" href="https://www.instagram.com/jake.kuerbis/" target="_blank" rel="noopener noreferrer">insta</a>
          <span style="display: inline-block;">or <a class="highlight-blue" href="mailto:jjkuerbis@me.com">email</a></span> <br> <br>Currently at 2x4
         <br> <br>
-        <button class="text-button selected-projects" id="projects-toggle" type="button" aria-expanded="false">Selected Projects:</button>
+        <button class="text-button selected-projects" id="projects-toggle" type="button" aria-expanded="false">See selected projects</button>
       </p>
+    <div id="global-container" class="home-webcam">
+      <a href="#description">
+        <div id="webcam-container">
+          <div id="hover-overlay"></div>
+          <img id="webcam" src="https://www.timberlinelodge.com/snowcameras//palmerbottom.jpg" alt="Mount Hood webcam">
+        </div>
+      </a>
+    </div>
+<div class="home-circadian-description">
+      (Work In Progress)
+      Circadian Rythmn is an idea that began
+      by trying to conjure the feeling of missing home. The rythmn I have
+      is different in every place I live. I wanted to be able
+      to digitize that moment of glancing into an aspect of my life I
+      normally can't see.
+
+      <br/><br/>
+
+      Snapshots are of every sunset since 10/22/25 and counting. What is most dynamic are weather patterns and uncontrollable variations to the webcam itself. 
+
+      <br/><br/>
+
+      The gradient footer changes color every 15 minutes before and after a sunrise and sunset at Government Camp, OR.
+      
+    </div>
     </section>
 
     <section class="column column-middle" id="projects-column" aria-label="Selected projects" aria-hidden="true">
       <article class="project-entry" tabindex="0" data-project="ghost">
-        <h2>Ghost Towns.2025:</h2>
+        <h2>Ghost Towns.2025</h2>
         <p>Inspired by 19th and early 20th century frontier mining towns in Oregon. This book looks into the decay of the final American frontier. What once was, and now is. The ultimate journey of prosperity and finally destruction. What is left is a hidden valley of tall grass, junkyards, old railway’s, and doomed mining ghost-towns. How can looking at the past, inform the future on human interaction with the natural landscape?</p>
       </article>
 
       <article class="project-entry" tabindex="0" data-project="impossible">
-        <h2>Impossible Produce.2025:</h2>
+        <h2>Impossible Produce.2025</h2>
         <p>Impossible Produce sets out to explore the calamities of American global food production, and imports of food products to survive the growing market needs of consumers. How has tariffs affected the impossibility of providing fresh fruits and vegetables year round?</p>
       </article>
 
       <article class="project-entry" tabindex="0" data-project="paper">
-        <h2>Pa–Per.2024:</h2>
+        <h2>Pa–Per.2024</h2>
         <p>A Co-collaboration in Barcelona, set on utilizing bread scraps. Barcelona’s food culture was an inspiration for the food design project. Bread scraps are a big part of food waste, and the goal was set out to implement it as an organic material in a way to close the loop on recycling sustainability. The paper was made entirely out of bread scraps and paper bread bags sourced from a local bakery. This was created in part with Vincenzo Frontino and Issey Huang.</p>
       </article>
 
       <article class="project-entry" tabindex="0" data-project="cannes">
-        <h2>Cannes Festival Design.2024:</h2>
+        <h2>Cannes Festival Design.2024</h2>
         <p>Inspired by camera shutters and viewports, this motion graphic course project was a redesign of a current brand or company.</p>
       </article>
     </section>
@@ -100,14 +125,7 @@
 
 <section id="mobile-projects" class="mobile-projects" aria-label="Selected projects mobile"></section>
 
-    <div id="global-container" class="home-webcam">
-      <a href="#description">
-        <div id="webcam-container">
-          <div id="hover-overlay"></div>
-          <img id="webcam" src="https://www.timberlinelodge.com/snowcameras//palmerbottom.jpg" alt="Mount Hood webcam">
-        </div>
-      </a>
-    </div>
+
 
 
   </main>
@@ -117,8 +135,15 @@
 <!-- LEFT Col-->
 <section class="description-left">
 <a class="header-title" href="#home">KÜERBIS</a>
+<p class="description-bio">
+  Graphic Designer and occasional cook. Based in Portland, OR. Reach out on
+  <a class="highlight-blue" href="https://www.instagram.com/jake.kuerbis/" target="_blank" rel="noopener noreferrer">insta</a>
+  <span style="display: inline-block;">or <a class="highlight-blue" href="mailto:jjkuerbis@me.com">email</a></span>
+  <br><br>Currently at 2x4
+</p>
+<button class="text-button description-projects-toggle" type="button">See selected projects</button>
 <p class="description-text">
-      (Work In Progress)
+      <span class="wip-label">(Work In Progress)</span>
       Circadian Rythmn is an idea that began
       by trying to conjure the feeling of missing home. The rythmn I have
       is different in every place I live. I wanted to be able
@@ -135,20 +160,20 @@
       
     </p>
 <div class="archive-controls">
-<button type="button" id="snapshot-mode-toggle" class="text-button snapshot-mode-toggle" aria-pressed="false">View Snapshots</button>
-<nav id="snapshot-pagination" class="snapshot-pagination" aria-label="Archive pages"></nav>
+<button type="button" id="snapshot-mode-toggle" class="text-button snapshot-mode-toggle" aria-pressed="true">View Text</button>
+<nav id="snapshot-pagination" hidden class="snapshot-pagination" aria-label="Archive pages"></nav>
 </div>
 </section>
 <!-- RIGHT column -->
 <section class="snapshot-column">
 <div class="snapshot-grid" id="snapshot-grid">
-<div class="snapshot-featured live-snapshot-card" id="live-snapshot-card">
+<div class="snapshot-featured live-snapshot-card show-image" id="live-snapshot-card">
 <img alt="Live Mount Hood webcam" class="snapshot" id="live-snapshot" src="https://www.timberlinelodge.com/snowcameras//palmerbottom.jpg" title="The gradient footer changes color every 15 minutes before and after a sunrise and sunset at Government Camp, OR."/>
 <div class="live-snapshot-metrics" id="live-snapshot-metrics" aria-label="Current time at Mount Hood">
 <span id="live-date"></span><span id="live-time"></span><span id="live-snowfall">— Snowfall</span>
 </div>
 </div>
-<div class="snapshot-archive" id="snapshot-archive"></div>
+<div class="snapshot-archive show-images" id="snapshot-archive"></div>
 </div>
 </section>
 
