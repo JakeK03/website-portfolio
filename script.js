@@ -495,14 +495,18 @@ document.addEventListener("DOMContentLoaded", () => {
       snapshotPagination.appendChild(button);
     };
 
-    add("<", Math.max(1, currentSnapshotPage - 10), currentSnapshotPage === 1, "Back 10 weeks");
-    add("Backward", currentSnapshotPage + 1, currentSnapshotPage === total, "Previous week");
-    const separator = document.createElement("span");
-    separator.textContent = "/";
-    separator.setAttribute("aria-hidden", "true");
-    snapshotPagination.appendChild(separator);
-    add("Forward", currentSnapshotPage - 1, currentSnapshotPage === 1, "Next week");
-    add(">", Math.min(total, currentSnapshotPage + 10), currentSnapshotPage === total, "Forward 10 weeks");
+    add("<<", Math.min(total, currentSnapshotPage + 10), currentSnapshotPage === total, "Back 10 weeks");
+
+add("Backward", currentSnapshotPage + 1, currentSnapshotPage === total, "Previous week");
+
+const separator = document.createElement("span");
+separator.textContent = "/";
+separator.setAttribute("aria-hidden", "true");
+snapshotPagination.appendChild(separator);
+
+add("Forward", currentSnapshotPage - 1, currentSnapshotPage === 1, "Next week");
+
+add(">>", Math.max(1, currentSnapshotPage - 10), currentSnapshotPage === 1, "Forward 10 weeks");
   }
 
   function renderSnapshotArchive() {
