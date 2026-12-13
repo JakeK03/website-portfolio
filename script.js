@@ -274,7 +274,6 @@ document.addEventListener("DOMContentLoaded", () => {
     projectsColumn?.setAttribute("aria-hidden", String(!open));
 
     if (open) {
-      education?.classList.remove("is-visible");
       if (mobileMedia.matches) buildMobileProjects();
     } else {
       resetRecentSnapshotPreview();
@@ -342,14 +341,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (educationToggle) {
     educationToggle.addEventListener("click", () => {
-      if (projectsOpen) {
-        setProjectsOpen(false);
-        return;
-      }
-
-      education?.classList.toggle("is-visible");
+      const expanded = education?.classList.toggle("is-visible") ?? false;
+      educationToggle.setAttribute("aria-expanded", String(expanded));
     });
   }
+
+  const descriptionEducationToggle = document.getElementById("description-education-toggle");
+  const descriptionEducation = document.getElementById("description-education");
+  descriptionEducationToggle?.addEventListener("click", () => {
+    const expanded = descriptionEducation?.classList.toggle("is-visible") ?? false;
+    descriptionEducationToggle.setAttribute("aria-expanded", String(expanded));
+  });
 
   if (mobileMedia.matches) buildMobileProjects();
 

@@ -807,3 +807,27 @@ footer:focus-within > .webcam-info-overlay {
 .projects-open .column-left:has(.home-circadian-description:hover, .home-webcam a:hover, #recent-snapshot-preview a:hover) .home-circadian-description {
   color: var(--blue);
 }
+
+/* Education disclosure in the snapshot view */
+#description-view #description-education { margin: 0 0 16px; }
+#description-view #description-education-toggle,
+#education-toggle { color: #000; }
+
+#description-view #description-education-toggle:hover,
+#description-view #description-education-toggle:focus-visible,
+#education-toggle:hover,
+#education-toggle:focus-visible { color: var(--blue); }
+
+/* Education disclosure typography in every view */
+.education-heading { display: block; text-decoration: none; }
+.education-entries { display: block; margin-top: 1em; padding-left: 1em; }
+
+/* Align the numbered webcam images with the education entries (1em indent). */
+.projects-open .home-webcam,
+#recent-snapshot-preview .recent-snapshot-row {
+  grid-template-columns: 1em minmax(0, 140px);
+  column-gap: 0;
+}
+.projects-open .home-webcam {
+  width: calc(140px + 1em);
+}

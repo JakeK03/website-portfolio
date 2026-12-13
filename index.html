@@ -10,21 +10,19 @@
 <body>
   <main class="site-shell" id="site-shell">
     <section class="column column-left" aria-label="About Jake Kuerbis">
-      <p><button class="text-button header-title" id="education-toggle" type="button">Jake Kuerbis</button></p>
+      <p><button class="text-button header-title" id="education-toggle" type="button" aria-expanded="false" aria-controls="education">Jake Kuerbis</button></p>
 
       <p class="education" id="education">
-        Education<br><br>
+        <span class="education-heading">Education</span><span class="education-entries">
         2021–2025 Parsons School of Design BFA, Communication Design<br>
         2024 Elisava School of Design and Engineering, Study Abroad<br>
-        2019 Otis School of Art and Design, Summer Program
+        2019 Otis School of Art and Design, Summer Program</span>
       </p>
 
       <p>
         <!-- From Portland, OR to New York City, Jake Kuerbis is a multidisciplinary designer
         currently exploring the influence of human activity on natural spaces and the implementation of an interest in food to create visual identities through design. --> 
-        Graphic Designer and occasional cook. Based in Portland, OR, and occasionally in New York. Find me on 
-        <a class="highlight-blue" href="https://www.instagram.com/jake.kuerbis/" target="_blank" rel="noopener noreferrer">insta</a>,
-          <a class="highlight-blue" href="mailto:jjkuerbis@me.com">email</a>, <span style="display: inline-block;">or <a class="highlight-blue" href="https://www.are.na/jake-kuerbis">are.na</a></span><br> <br>Currently at 2x4
+        Graphic Designer and occasional cook. Based in Portland, OR, and occasionally in New York. Find me on <a class="highlight-blue" href="https://www.instagram.com/jake.kuerbis/" target="_blank" rel="noopener noreferrer">insta</a>, <a class="highlight-blue" href="mailto:jjkuerbis@me.com">email</a>, or <a class="highlight-blue" href="https://www.are.na/jake-kuerbis" target="_blank" rel="noopener noreferrer">are.na</a> <br> <br>Currently at 2x4
         <br> <br>
         <button class="text-button selected-projects" id="projects-toggle" type="button" aria-expanded="false">See selected projects</button>
       </p>
@@ -141,11 +139,15 @@
 
 <!-- LEFT Col-->
 <section class="description-left">
-<a class="header-title" href="#home">Jake Kuerbis</a>
+<button class="text-button header-title" id="description-education-toggle" type="button" aria-expanded="false" aria-controls="description-education">Jake Kuerbis</button>
+<p class="education" id="description-education">
+        <span class="education-heading">Education</span><span class="education-entries">
+        2021–2025 Parsons School of Design BFA, Communication Design<br>
+        2024 Elisava School of Design and Engineering, Study Abroad<br>
+        2019 Otis School of Art and Design, Summer Program</span>
+      </p>
 <p class="description-bio">
-  Graphic Designer and occasional cook. Based in Portland, OR, and occasionally in New York. Reach out on
-  <a class="highlight-blue" href="https://www.instagram.com/jake.kuerbis/" target="_blank" rel="noopener noreferrer">insta</a>
-  <span style="display: inline-block;">or <a class="highlight-blue" href="mailto:jjkuerbis@me.com">email</a></span>
+  Graphic Designer and occasional cook. Based in Portland, OR, and occasionally in New York. Find me on <a class="highlight-blue" href="https://www.instagram.com/jake.kuerbis/" target="_blank" rel="noopener noreferrer">insta</a>, <a class="highlight-blue" href="mailto:jjkuerbis@me.com">email</a>, or <a class="highlight-blue" href="https://www.are.na/jake-kuerbis" target="_blank" rel="noopener noreferrer">are.na</a>
   <br><br>Currently at 2x4
 </p>
 <button class="text-button description-projects-toggle" type="button">See selected projects</button>
