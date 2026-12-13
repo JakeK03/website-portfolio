@@ -759,3 +759,18 @@ footer:focus-within > .webcam-info-overlay {
     max-width: none;
   }
 }
+
+/* Recent sunset preview, directly below the live webcam. */
+.circadian-see-more { display:block; margin-top:16px; color:inherit; }
+#recent-snapshot-preview { display:none; }
+.projects-open #recent-snapshot-preview:not([hidden]) {
+  display:block; width:140px; max-width:100%; margin:0 0 16px;
+}
+.projects-open:has(#recent-snapshot-preview:not([hidden])) .home-webcam { margin-bottom:0; }
+#recent-snapshot-preview a, #recent-snapshot-preview img { display:block; width:100%; height:auto; }
+
+/* Keep the left column scrollable without a visible scrollbar. */
+.projects-open .column-left { scrollbar-width: none; -ms-overflow-style: none; }
+.projects-open .column-left::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.projects-open .home-circadian-description { display: block; }
+#recent-snapshot-preview[hidden], .circadian-see-more[hidden] { display: none !important; }

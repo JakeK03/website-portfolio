@@ -254,6 +254,7 @@ document.addEventListener("DOMContentLoaded", () => {
       education?.classList.remove("is-visible");
       if (mobileMedia.matches) buildMobileProjects();
     } else {
+      resetRecentSnapshotPreview();
       lockedProject = null;
       siteShell?.classList.remove("project-selected");
       clearProject();
@@ -554,6 +555,77 @@ document.addEventListener("DOMContentLoaded", () => {
     renderSnapshotArchive();
   });
 
+  const seeMore = document.getElementById("circadian-see-more");
+  const recentPreview = document.getElementById("recent-snapshot-preview");
+  let previewRequest = 0;
+  let previewPending = false;
+
+  function resetRecentSnapshotPreview() {
+    previewRequest++;
+    previewPending = false;
+    if (recentPreview) {
+      recentPreview.hidden = true;
+      recentPreview.replaceChildren();
+    }
+    if (seeMore) {
+      seeMore.hidden = false;
+      seeMore.removeAttribute("aria-busy");
+      seeMore.setAttribute("aria-expanded", "false");
+    }
+    const leftColumn = siteShell?.querySelector(".column-left");
+    if (leftColumn) leftColumn.scrollTop = 0;
+  }
+
+  function finishPreviewRequest() {
+    previewPending = false;
+    seeMore?.removeAttribute("aria-busy");
+  }
+
+  function renderRecentSnapshotPreview() {
+    if (!recentPreview || !previewPending) return;
+    const request = previewRequest;
+    const sources = allSnapshotSources.slice(0, 6);
+    if (!sources.length) {
+      finishPreviewRequest();
+      return;
+    }
+    const links = sources.map((src) => {
+      const link = document.createElement("a");
+      link.href = "#description";
+      const img = document.createElement("img");
+      img.alt = "Recent Mount Hood sunset snapshot";
+      link.appendChild(img);
+      return { link, img, src };
+    });
+    // Keep the preview out of the layout until its newest image is ready.
+    const first = links[0].img;
+    const reveal = async () => {
+      try { if (first.decode) await first.decode(); } catch (_) {}
+      if (request !== previewRequest || !previewPending) return;
+      if (!first.naturalWidth) { finishPreviewRequest(); return; }
+      recentPreview.replaceChildren(...links.map(({link}) => link));
+      recentPreview.hidden = false;
+      seeMore.setAttribute("aria-expanded", "true");
+      seeMore.hidden = true;
+      finishPreviewRequest();
+    };
+    first.addEventListener("load", reveal, { once: true });
+    first.addEventListener("error", () => {
+      if (request === previewRequest) finishPreviewRequest();
+    }, { once: true });
+    links.forEach(({img, src}) => { img.src = snapshotUrl(src); });
+    if (first.complete && first.naturalWidth) reveal();
+  }
+
+  seeMore?.addEventListener("click", () => {
+    if (!recentPreview || previewPending) return;
+    previewRequest++;
+    previewPending = true;
+    seeMore.setAttribute("aria-busy", "true");
+    if (snapshotArchiveLoaded) renderRecentSnapshotPreview();
+    else loadSnapshotArchive();
+  });
+
   async function loadSnapshotArchive() {
     if (!snapshotArchive || snapshotArchiveLoaded || snapshotArchiveLoading) {
       return;
@@ -591,11 +663,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
       allSnapshotSources = [...new Set(snapshots)].sort((a, b) => b.localeCompare(a));
       currentSnapshotPage = 1;
+      renderRecentSnapshotPreview();
       renderSnapshotArchive();
       snapshotArchiveLoaded = true;
       console.log(`Snapshots loaded: ${allSnapshotSources.length}`);
     } catch (error) {
       console.error("Failed to load snapshot archive:", error);
+      if (previewPending) finishPreviewRequest();
     } finally {
       snapshotArchiveLoading = false;
     }
