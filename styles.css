@@ -764,7 +764,7 @@ footer:focus-within > .webcam-info-overlay {
 .circadian-see-more { display:block; margin-top:16px; color:inherit; }
 #recent-snapshot-preview { display:none; }
 .projects-open #recent-snapshot-preview:not([hidden]) {
-  display:block; width:140px; max-width:100%; margin:0 0 16px;
+  display:block; width:100%; max-width:100%; margin:0 0 16px;
 }
 .projects-open:has(#recent-snapshot-preview:not([hidden])) .home-webcam { margin-bottom:0; }
 #recent-snapshot-preview a, #recent-snapshot-preview img { display:block; width:100%; height:auto; }
@@ -774,3 +774,36 @@ footer:focus-within > .webcam-info-overlay {
 .projects-open .column-left::-webkit-scrollbar { display: none; width: 0; height: 0; }
 .projects-open .home-circadian-description { display: block; }
 #recent-snapshot-preview[hidden], .circadian-see-more[hidden] { display: none !important; }
+
+/* Numbered weekday labels beside the recent sunset photographs. */
+#recent-snapshot-preview .recent-snapshot-row {
+  display: grid;
+  grid-template-columns: minmax(0, 140px) minmax(0, 1fr);
+  align-items: end;
+  column-gap: 10px;
+}
+#recent-snapshot-preview .recent-snapshot-weekday {
+  text-align: left;
+  font: inherit;
+  color: #000;
+  overflow-wrap: anywhere;
+}
+
+/* Compact numbered webcam preview. */
+.live-preview-number { display: none; }
+.projects-open .home-webcam {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 140px);
+  column-gap: 10px;
+  align-items: end;
+  width: 170px;
+  padding: 0;
+}
+.projects-open .live-preview-number { display: block; color: #000; }
+.projects-open .home-webcam > a { display: block; min-width: 0; }
+#recent-snapshot-preview .recent-snapshot-row {
+  grid-template-columns: 20px minmax(0, 140px);
+}
+.projects-open .column-left:has(.home-circadian-description:hover, .home-webcam a:hover, #recent-snapshot-preview a:hover) .home-circadian-description {
+  color: var(--blue);
+}

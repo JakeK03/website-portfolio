@@ -34,6 +34,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let projectsOpen = false;
   let lockedProject = null;
+  let hoverClearTimer;
+  function cancelHoverClear() { clearTimeout(hoverClearTimer); }
+  function scheduleHoverClear() {
+    cancelHoverClear();
+    hoverClearTimer = setTimeout(() => {
+      if (!lockedProject && !projectMedia?.matches(":hover") && !projectEntries.some(entry => entry.matches(":hover"))) clearProject();
+    }, 180);
+  }
   let mobileProjectsBuilt = false;
 
   function markMediaLoaded(img) {
@@ -160,6 +168,13 @@ document.addEventListener("DOMContentLoaded", () => {
       displayImage.className = "mobile-project-image";
       displayImage.loading = "eager";
 
+      const displayVideo = document.createElement("video");
+      displayVideo.className = "mobile-project-image";
+      displayVideo.muted = true;
+      displayVideo.loop = true;
+      displayVideo.playsInline = true;
+      displayVideo.style.display = "none";
+
       const prevButton = document.createElement("button");
       prevButton.className = "mobile-project-prev";
       prevButton.type = "button";
@@ -181,6 +196,8 @@ document.addEventListener("DOMContentLoaded", () => {
         currentIndex = (index + mediaItems.length) % mediaItems.length;
         const item = mediaItems[currentIndex];
 
+        displayVideo.pause();
+        displayVideo.style.display = "none";
         displayImage.classList.remove("is-loaded");
         displayImage.removeAttribute("srcset");
 
@@ -205,6 +222,12 @@ document.addEventListener("DOMContentLoaded", () => {
             if (fullSrcset) displayImage.srcset = fullSrcset;
             displayImage.src = fullSrc;
           });
+        } else if (projectName === "ghost-v1") {
+          displayImage.style.display = "none";
+          displayVideo.poster = item.poster;
+          displayVideo.src = item.dataset.src || item.src;
+          displayVideo.style.display = "block";
+          displayVideo.play().catch(() => {});
         } else {
           const poster = item.dataset.poster || item.poster || "";
           displayImage.src = poster;
@@ -227,7 +250,7 @@ document.addEventListener("DOMContentLoaded", () => {
         showSlide(currentIndex + 1);
       });
 
-      mediaWrap.append(displayImage, prevButton, nextButton);
+      mediaWrap.append(displayImage, displayVideo, prevButton, nextButton);
       project.append(projectTitle, mediaWrap, counter, projectDescription);
       mobileProjects.appendChild(project);
 
@@ -255,6 +278,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (mobileMedia.matches) buildMobileProjects();
     } else {
       resetRecentSnapshotPreview();
+      cancelHoverClear();
       lockedProject = null;
       siteShell?.classList.remove("project-selected");
       clearProject();
@@ -271,18 +295,29 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  projectMedia?.addEventListener("mouseenter", cancelHoverClear);
+  projectMedia?.addEventListener("mouseleave", () => {
+    if (!lockedProject) scheduleHoverClear();
+  });
+  siteShell?.querySelector(".column-left")?.addEventListener("mouseenter", () => {
+    cancelHoverClear();
+    if (!lockedProject && !mobileMedia.matches) clearProject();
+  });
+
   projectEntries.forEach((entry) => {
     const projectName = entry.dataset.project;
 
     entry.addEventListener("mouseenter", () => {
+      cancelHoverClear();
       if (!mobileMedia.matches && !lockedProject) showProject(projectName);
     });
 
     entry.addEventListener("mouseleave", () => {
-      if (!mobileMedia.matches && !lockedProject) clearProject();
+      if (!mobileMedia.matches && !lockedProject) scheduleHoverClear();
     });
 
     entry.addEventListener("focus", () => {
+      cancelHoverClear();
       if (!mobileMedia.matches && !lockedProject) showProject(projectName);
     });
 
@@ -378,7 +413,8 @@ document.addEventListener("DOMContentLoaded", () => {
     return {
       dateKey: `${parts.year}-${parts.month}-${parts.day}`,
       dateLabel: `${parts.month}/${parts.day}/${parts.year.slice(-2)}`,
-      timeLabel: captureTimeFormatter.format(date)
+      timeLabel: captureTimeFormatter.format(date),
+      weekday: new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", weekday: "long" }).format(date)
     };
   }
 
@@ -569,6 +605,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     if (seeMore) {
       seeMore.hidden = false;
+      seeMore.textContent = "(see more)";
       seeMore.removeAttribute("aria-busy");
       seeMore.setAttribute("aria-expanded", "false");
     }
@@ -589,13 +626,19 @@ document.addEventListener("DOMContentLoaded", () => {
       finishPreviewRequest();
       return;
     }
-    const links = sources.map((src) => {
+    const links = sources.map((src, index) => {
       const link = document.createElement("a");
       link.href = "#description";
       const img = document.createElement("img");
       img.alt = "Recent Mount Hood sunset snapshot";
       link.appendChild(img);
-      return { link, img, src };
+      const row = document.createElement("div");
+      row.className = "recent-snapshot-row";
+      const label = document.createElement("span");
+      label.className = "recent-snapshot-weekday";
+      label.textContent = `${index + 2}.`;
+      row.append(label, link);
+      return { row, img, src };
     });
     // Keep the preview out of the layout until its newest image is ready.
     const first = links[0].img;
@@ -603,10 +646,10 @@ document.addEventListener("DOMContentLoaded", () => {
       try { if (first.decode) await first.decode(); } catch (_) {}
       if (request !== previewRequest || !previewPending) return;
       if (!first.naturalWidth) { finishPreviewRequest(); return; }
-      recentPreview.replaceChildren(...links.map(({link}) => link));
+      recentPreview.replaceChildren(...links.map(({row}) => row));
       recentPreview.hidden = false;
       seeMore.setAttribute("aria-expanded", "true");
-      seeMore.hidden = true;
+      seeMore.textContent = "(see less)";
       finishPreviewRequest();
     };
     first.addEventListener("load", reveal, { once: true });
@@ -619,6 +662,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   seeMore?.addEventListener("click", () => {
     if (!recentPreview || previewPending) return;
+    if (!recentPreview.hidden) {
+      const leftColumn = siteShell?.querySelector(".column-left");
+      const scrollTop = leftColumn?.scrollTop || 0;
+      resetRecentSnapshotPreview();
+      if (leftColumn) leftColumn.scrollTop = scrollTop;
+      return;
+    }
     previewRequest++;
     previewPending = true;
     seeMore.setAttribute("aria-busy", "true");
