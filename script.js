@@ -156,6 +156,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const project = document.createElement("article");
       project.className = "mobile-project";
+      project.dataset.project = projectName;
 
       const projectTitle = document.createElement("h2");
       projectTitle.className = "mobile-project-title";
@@ -222,7 +223,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (fullSrcset) displayImage.srcset = fullSrcset;
             displayImage.src = fullSrc;
           });
-        } else if (projectName === "ghost-v1") {
+        } else if (projectName === "ghost-v1" || projectName === "tokens") {
           displayImage.style.display = "none";
           displayVideo.poster = item.poster;
           displayVideo.src = item.dataset.src || item.src;
@@ -727,7 +728,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Load archived snapshots automatically without a toggle.
+
   loadSnapshotArchive();
 
   function refreshDescriptionWebcam() {

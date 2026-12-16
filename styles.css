@@ -499,8 +499,7 @@ body:has(footer:hover) .webcam-info-overlay {
 }
 
 
-/* Shared single-page description view */
-/* Unified Circadian Rhythm view: shared font, footer, and typography. */
+
 [hidden] { display: none !important; }
 body.view-description .site-shell { display: none !important; }
 body:not(.view-description) #description-view { display: none !important; }
@@ -522,7 +521,7 @@ body.view-description { overflow: hidden; }
 #description-view .snapshot-archive { display:grid; grid-column:1/-1; width:100%; gap:0; }
 #description-view .snapshot-archive.is-visible { display:grid; }
 #description-view .snapshot-archive .snapshot { display:block; width:100%; height:auto; min-width:0; }
-/* Shared footer hover explanation: interactive link, stays visible while hovered */
+
 .webcam-info-overlay { position:absolute; inset:0; z-index:10; display:flex; align-items:center; justify-content:center; padding:12px; background:transparent; color:#fff; font:inherit; text-align:center; line-height:1.2; text-decoration:none; opacity:0; visibility:hidden; pointer-events:none; transition:opacity 150ms ease,visibility 50ms ease; }
 body:has(footer:hover) .webcam-info-overlay, body:has(.webcam-info-overlay:hover) .webcam-info-overlay { opacity:1; visibility:visible; pointer-events:auto; transition-delay:100ms; }
 .webcam-info-overlay:hover { color:#fff; text-decoration:underline; }
@@ -543,17 +542,15 @@ body:has(footer:hover) .webcam-info-overlay, body:has(.webcam-info-overlay:hover
   #description-view .snapshot-archive > .snapshot-item { grid-column:auto !important; }
 }
 
-/* Keep the mobile home webcam centered in the full viewport. */
 @media (max-width:800px) {
   .home-webcam { left:0; width:100%; height:100dvh; }
   #webcam-container { left:50%; }
 }
-/* The footer information is clickable only when visible. */
+
 .webcam-info-overlay { pointer-events:none; }
 body:has(footer:hover) .webcam-info-overlay,
 body:has(.webcam-info-overlay:hover) .webcam-info-overlay { pointer-events:auto; }
 
-/* Circadian Rhythm: seven most recent sunsets, text-first */
 #description-view .snapshot-mode-toggle {
   display: block;
   margin: 0 0 12px auto;
@@ -596,7 +593,7 @@ body:has(.webcam-info-overlay:hover) .webcam-info-overlay { pointer-events:auto;
 #description-view .snapshot-archive.show-images .snapshot-metrics {
   display: none;
 }
-/* The seventh image keeps the same size as the first six. */
+
 @media (min-width: 701px) {
   #description-view .snapshot-archive > .snapshot-item:nth-child(7) {
     grid-column: span 4;
@@ -648,14 +645,14 @@ body:has(.webcam-info-overlay:hover) .webcam-info-overlay { pointer-events:auto;
   #description-view .snapshot-pagination { column-gap: 9px; font-size: 14px; }
 }
 
-/* Underline the one-week navigation controls only. */
+/* Underline the one-week navigation controls only */
 #description-view .snapshot-page-button[aria-label="Previous week"],
 #description-view .snapshot-page-button[aria-label="Next week"] {
   text-decoration: underline;
 }
 
 
-/* Live webcam follows the archive's Text / Snapshots toggle. */
+/* Live webcam follows the archive's Text / snapshots toggle */
 #description-view .live-snapshot-card {
   position: relative;
   aspect-ratio: 1.5;
@@ -688,8 +685,8 @@ body:has(.webcam-info-overlay:hover) .webcam-info-overlay { pointer-events:auto;
   #description-view .live-snapshot-metrics { font-size: min(36px, 2.7vw); }
 }
 
-/* In Text mode, hovering over any record temporarily reveals its photograph.
-   Moving away restores the date, time and snowfall without changing modes. */
+/* In text mode, hovering over any record temporarily reveals its photograph.
+   Moving away restores the date, time and snowfall without changing modes.d */
 @media (hover: hover) and (pointer: fine) {
   #description-view .snapshot-archive.text-page .snapshot-item:hover > .snapshot {
     display: block;
@@ -709,8 +706,6 @@ body:has(.webcam-info-overlay:hover) .webcam-info-overlay { pointer-events:auto;
   }
 }
 
-/* When the footer explanation is revealed, hide the three normal footer labels.
-   Keep the explanation transparent so the circadian gradient remains visible. */
 footer:hover > #about,
 footer:hover > #powered-by,
 footer:hover > #clock,
@@ -725,7 +720,6 @@ footer:focus-within > .webcam-info-overlay {
   pointer-events: auto;
 }
 
-/* Keep the homepage bio visible in the description view. */
 #description-view .description-bio {
   margin: 0 0 1em 0;
   padding: 0;
@@ -751,7 +745,7 @@ footer:focus-within > .webcam-info-overlay {
 .projects-open .column-left:has(.home-webcam #webcam-container:hover) .home-circadian-description { color:var(--blue); }
 
 
-/* Match the bio and Circadian preview width to the archive on mobile. */
+
 @media (max-width: 800px) {
   .column-left > p,
   .home-circadian-description {
@@ -760,7 +754,6 @@ footer:focus-within > .webcam-info-overlay {
   }
 }
 
-/* Recent sunset preview, directly below the live webcam. */
 .circadian-see-more { display:block; margin-top:16px; color:inherit; }
 #recent-snapshot-preview { display:none; }
 .projects-open #recent-snapshot-preview:not([hidden]) {
@@ -769,13 +762,13 @@ footer:focus-within > .webcam-info-overlay {
 .projects-open:has(#recent-snapshot-preview:not([hidden])) .home-webcam { margin-bottom:0; }
 #recent-snapshot-preview a, #recent-snapshot-preview img { display:block; width:100%; height:auto; }
 
-/* Keep the left column scrollable without a visible scrollbar. */
+
 .projects-open .column-left { scrollbar-width: none; -ms-overflow-style: none; }
 .projects-open .column-left::-webkit-scrollbar { display: none; width: 0; height: 0; }
 .projects-open .home-circadian-description { display: block; }
 #recent-snapshot-preview[hidden], .circadian-see-more[hidden] { display: none !important; }
 
-/* Numbered weekday labels beside the recent sunset photographs. */
+
 #recent-snapshot-preview .recent-snapshot-row {
   display: grid;
   grid-template-columns: minmax(0, 140px) minmax(0, 1fr);
@@ -789,7 +782,7 @@ footer:focus-within > .webcam-info-overlay {
   overflow-wrap: anywhere;
 }
 
-/* Compact numbered webcam preview. */
+
 .live-preview-number { display: none; }
 .projects-open .home-webcam {
   display: grid;
@@ -808,7 +801,7 @@ footer:focus-within > .webcam-info-overlay {
   color: var(--blue);
 }
 
-/* Education disclosure in the snapshot view */
+
 #description-view #description-education { margin: 0 0 16px; }
 #description-view #description-education-toggle,
 #education-toggle { color: #000; }
@@ -818,11 +811,11 @@ footer:focus-within > .webcam-info-overlay {
 #education-toggle:hover,
 #education-toggle:focus-visible { color: var(--blue); }
 
-/* Education disclosure typography in every view */
+
 .education-heading { display: block; text-decoration: none; }
 .education-entries { display: block; margin-top: 1em; padding-left: 1em; }
 
-/* Align the numbered webcam images with the education entries (1em indent). */
+
 .projects-open .home-webcam,
 #recent-snapshot-preview .recent-snapshot-row {
   grid-template-columns: 1em minmax(0, 140px);
@@ -830,4 +823,17 @@ footer:focus-within > .webcam-info-overlay {
 }
 .projects-open .home-webcam {
   width: calc(140px + 1em);
+}
+
+
+.media-set[data-media="tokens"] {
+  background: #ff5c6c;
+  padding: 10px;
+  box-sizing: border-box;
+}
+.media-set[data-media="tokens"] > :last-child { margin-bottom: 0; }
+.mobile-project[data-project="tokens"] .mobile-project-image-wrap {
+  background: #000;
+  padding: 10px;
+  box-sizing: border-box;
 }
