@@ -827,7 +827,7 @@ footer:focus-within > .webcam-info-overlay {
 
 
 .media-set[data-media="tokens"] {
-  background: #ff5c6c;
+  background: none;
   padding: 10px;
   box-sizing: border-box;
 }
