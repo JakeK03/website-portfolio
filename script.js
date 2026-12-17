@@ -944,12 +944,18 @@ document.addEventListener("DOMContentLoaded", () => {
   const faviconContext = faviconCanvas.getContext("2d");
   let lastFaviconColor = "";
   function updateCircadianFavicon(color) {
-    if (!favicon || !faviconContext || !color || color === lastFaviconColor) return;
-    faviconContext.fillStyle = color;
-    faviconContext.fillRect(0, 0, 64, 64);
-    favicon.href = faviconCanvas.toDataURL("image/png");
-    lastFaviconColor = color;
-  }
+  if (!favicon || !faviconContext || !color || color === lastFaviconColor) return;
+
+  faviconContext.clearRect(0, 0, 64, 64);
+  faviconContext.fillStyle = color;
+
+  faviconContext.beginPath();
+  faviconContext.arc(32, 32, 30, 0, Math.PI * 2);
+  faviconContext.fill();
+
+  favicon.href = faviconCanvas.toDataURL("image/png");
+  lastFaviconColor = color;
+}
   const initialFooter = document.querySelector("footer");
   if (initialFooter) updateCircadianFavicon(getComputedStyle(initialFooter).backgroundColor);
   document.addEventListener("visibilitychange", () => {
