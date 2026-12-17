@@ -18,6 +18,17 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentTemperature = null;
   let sunrise = null;
   let sunset = null;
+  let webcamSunDays = [];
+
+  function updateHomeWebcamVisibility() {
+    const now = Date.now();
+    const buffer = 30 * 60 * 1000;
+    const visible = webcamSunDays.some(day =>
+      now >= day.sunrise * 1000 - buffer &&
+      now < day.sunset * 1000 + buffer
+    );
+    document.body.classList.toggle("home-webcam-daylight", visible);
+  }
 
   // -------------------------------------------------
   // Main page slected projects
@@ -34,14 +45,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let projectsOpen = false;
   let lockedProject = null;
-  let hoverClearTimer;
-  function cancelHoverClear() { clearTimeout(hoverClearTimer); }
-  function scheduleHoverClear() {
-    cancelHoverClear();
-    hoverClearTimer = setTimeout(() => {
-      if (!lockedProject && !projectMedia?.matches(":hover") && !projectEntries.some(entry => entry.matches(":hover"))) clearProject();
-    }, 180);
-  }
   let mobileProjectsBuilt = false;
 
   function markMediaLoaded(img) {
@@ -123,6 +126,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     projectEntries.forEach((entry) => {
       entry.classList.toggle("is-active", entry.dataset.project === projectName);
+      entry.classList.toggle("is-expanded", entry.dataset.project === lockedProject);
+      entry.setAttribute("aria-expanded", String(entry.dataset.project === lockedProject));
     });
 
     if (projectMedia) projectMedia.scrollTop = 0;
@@ -130,7 +135,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function clearProject() {
     mediaSets.forEach((set) => set.classList.remove("is-visible"));
-    projectEntries.forEach((entry) => entry.classList.remove("is-active"));
+    projectEntries.forEach((entry) => {
+      entry.classList.remove("is-active", "is-expanded");
+      entry.setAttribute("aria-expanded", "false");
+    });
     if (mediaEmpty) mediaEmpty.hidden = false;
   }
 
@@ -278,7 +286,6 @@ document.addEventListener("DOMContentLoaded", () => {
       if (mobileMedia.matches) buildMobileProjects();
     } else {
       resetRecentSnapshotPreview();
-      cancelHoverClear();
       lockedProject = null;
       siteShell?.classList.remove("project-selected");
       clearProject();
@@ -295,35 +302,19 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  projectMedia?.addEventListener("mouseenter", cancelHoverClear);
-  projectMedia?.addEventListener("mouseleave", () => {
-    if (!lockedProject) scheduleHoverClear();
-  });
-  siteShell?.querySelector(".column-left")?.addEventListener("mouseenter", () => {
-    cancelHoverClear();
-    if (!lockedProject && !mobileMedia.matches) clearProject();
-  });
-
   projectEntries.forEach((entry) => {
     const projectName = entry.dataset.project;
-
-    entry.addEventListener("mouseenter", () => {
-      cancelHoverClear();
-      if (!mobileMedia.matches && !lockedProject) showProject(projectName);
-    });
-
-    entry.addEventListener("mouseleave", () => {
-      if (!mobileMedia.matches && !lockedProject) scheduleHoverClear();
-    });
-
-    entry.addEventListener("focus", () => {
-      cancelHoverClear();
-      if (!mobileMedia.matches && !lockedProject) showProject(projectName);
-    });
+    entry.setAttribute("aria-expanded", "false");
 
     entry.addEventListener("click", () => {
       if (mobileMedia.matches) return;
 
+      if (lockedProject === projectName) {
+        lockedProject = null;
+        siteShell?.classList.remove("project-selected");
+        clearProject();
+        return;
+      }
       lockedProject = projectName;
       siteShell?.classList.add("project-selected");
       showProject(projectName);
@@ -565,6 +556,8 @@ document.addEventListener("DOMContentLoaded", () => {
       img.className = "snapshot";
       img.alt = "Mount Hood sunset capture";
       img.loading = "lazy";
+      img.addEventListener("error", () => wrapper.classList.add("image-unavailable"));
+      img.addEventListener("load", () => wrapper.classList.remove("image-unavailable"));
       img.src = snapshotUrl(src);
       const metrics = document.createElement("div");
       metrics.className = "snapshot-metrics";
@@ -728,7 +721,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-
+  // Load archived snapshots automatically without a toggle.
   loadSnapshotArchive();
 
   function refreshDescriptionWebcam() {
@@ -783,6 +776,10 @@ document.addEventListener("DOMContentLoaded", () => {
         return response.json();
       })
       .then((data) => {
+        webcamSunDays = (data?.daily || []).filter(day =>
+          Number.isFinite(day.sunrise) && Number.isFinite(day.sunset)
+        );
+        updateHomeWebcamVisibility();
         const today = data?.daily?.[0];
         if (!today) return;
 
@@ -944,6 +941,9 @@ document.addEventListener("DOMContentLoaded", () => {
   fetchTemperature();
   fetchSunTimes();
 
+  updateHomeWebcamVisibility();
+  setInterval(updateHomeWebcamVisibility, 1000);
+  document.addEventListener("visibilitychange", updateHomeWebcamVisibility);
   setInterval(updateClock, 1000);
   setInterval(updateStatus, 60000);
   setInterval(updateWebcam, 60000);
@@ -954,12 +954,59 @@ document.addEventListener("DOMContentLoaded", () => {
   // Single-page navigation. Hash URLs work with GitHub Pages on refresh.
   const descriptionView = document.getElementById("description-view");
   const mainView = document.getElementById("site-shell");
+  const sunsetLapse = document.createElement("video");
+  sunsetLapse.className = "description-sunset-lapse";
+  sunsetLapse.muted = true;
+  sunsetLapse.defaultMuted = true;
+  sunsetLapse.loop = true;
+  sunsetLapse.playsInline = true;
+  sunsetLapse.preload = "none";
+  sunsetLapse.setAttribute("aria-label", "Mount Hood sunset time-lapse");
+  const lapsePreview = document.createElement("div");
+  lapsePreview.className = "description-lapse-crops";
+  const crops = [
+    { rect: [400, 120, 210, 160], label: "Webcam and browser address" },
+    { rect: [31, 650, 210, 24], label: "Changing sunset status and footer" }
+  ];
+  crops.forEach(crop => {
+    crop.canvas = document.createElement("canvas");
+    crop.canvas.width = crop.rect[2] * 3;
+    crop.canvas.height = crop.rect[3] * 3;
+    crop.canvas.setAttribute("role", "img");
+    crop.canvas.setAttribute("aria-label", crop.label);
+    crop.context = crop.canvas.getContext("2d");
+    lapsePreview.append(crop.canvas);
+  });
+  lapsePreview.append(sunsetLapse);
+  descriptionView?.querySelector(".description-text")?.before(lapsePreview);
+  let lapseFrame = 0;
+  function drawLapse() {
+    if (sunsetLapse.readyState >= 2) {
+      const sx = sunsetLapse.videoWidth / 800;
+      const sy = sunsetLapse.videoHeight / 800;
+      crops.forEach(({rect: [x,y,w,h], canvas, context}) => {
+        context.drawImage(sunsetLapse, x*sx, y*sy, w*sx, h*sy, 0, 0, canvas.width, canvas.height);
+      });
+    }
+    lapseFrame = requestAnimationFrame(drawLapse);
+  }
+
   function applyView() {
     const isDescription = window.location.hash === "#description";
     if (isDescription && projectsOpen) setProjectsOpen(false);
     document.body.classList.toggle("view-description", isDescription);
     if (descriptionView) descriptionView.hidden = !isDescription;
     if (mainView) mainView.hidden = isDescription;
+    if (isDescription) {
+      if (!sunsetLapse.getAttribute("src")) sunsetLapse.src = "photos/web/website_sunset_lapse.mp4";
+      sunsetLapse.play().catch(() => { lapsePreview.classList.add("playback-blocked"); sunsetLapse.controls = true; });
+      cancelAnimationFrame(lapseFrame);
+      drawLapse();
+    } else {
+      sunsetLapse.pause();
+      cancelAnimationFrame(lapseFrame);
+    }
+
     document.title = isDescription ? "Jake Kuerbis — Circadian Rhythm" : "Jake Kuerbis";
     window.scrollTo(0, 0);
     if (isDescription && typeof refreshDescriptionWebcam === "function") refreshDescriptionWebcam();

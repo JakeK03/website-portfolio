@@ -499,7 +499,8 @@ body:has(footer:hover) .webcam-info-overlay {
 }
 
 
-
+/* Shared single-page description view */
+/* Unified Circadian Rhythm view: shared font, footer, and typography. */
 [hidden] { display: none !important; }
 body.view-description .site-shell { display: none !important; }
 body:not(.view-description) #description-view { display: none !important; }
@@ -521,7 +522,7 @@ body.view-description { overflow: hidden; }
 #description-view .snapshot-archive { display:grid; grid-column:1/-1; width:100%; gap:0; }
 #description-view .snapshot-archive.is-visible { display:grid; }
 #description-view .snapshot-archive .snapshot { display:block; width:100%; height:auto; min-width:0; }
-
+/* Shared footer hover explanation: interactive link, stays visible while hovered */
 .webcam-info-overlay { position:absolute; inset:0; z-index:10; display:flex; align-items:center; justify-content:center; padding:12px; background:transparent; color:#fff; font:inherit; text-align:center; line-height:1.2; text-decoration:none; opacity:0; visibility:hidden; pointer-events:none; transition:opacity 150ms ease,visibility 50ms ease; }
 body:has(footer:hover) .webcam-info-overlay, body:has(.webcam-info-overlay:hover) .webcam-info-overlay { opacity:1; visibility:visible; pointer-events:auto; transition-delay:100ms; }
 .webcam-info-overlay:hover { color:#fff; text-decoration:underline; }
@@ -542,15 +543,17 @@ body:has(footer:hover) .webcam-info-overlay, body:has(.webcam-info-overlay:hover
   #description-view .snapshot-archive > .snapshot-item { grid-column:auto !important; }
 }
 
+/* Keep the mobile home webcam centered in the full viewport. */
 @media (max-width:800px) {
   .home-webcam { left:0; width:100%; height:100dvh; }
   #webcam-container { left:50%; }
 }
-
+/* The footer information is clickable only when visible. */
 .webcam-info-overlay { pointer-events:none; }
 body:has(footer:hover) .webcam-info-overlay,
 body:has(.webcam-info-overlay:hover) .webcam-info-overlay { pointer-events:auto; }
 
+/* Circadian Rhythm: seven most recent sunsets, text-first */
 #description-view .snapshot-mode-toggle {
   display: block;
   margin: 0 0 12px auto;
@@ -599,7 +602,7 @@ body:has(.webcam-info-overlay:hover) .webcam-info-overlay { pointer-events:auto;
     grid-column: span 4;
   }
 }
-/* Prevent metrics from spilling into neighboring cards on narrow screens. */
+
 @media (max-width: 1100px) and (min-width: 701px) {
   #description-view .snapshot-metrics {
     font-size: min(36px, 2.7vw);
@@ -628,7 +631,7 @@ body:has(.webcam-info-overlay:hover) .webcam-info-overlay { pointer-events:auto;
 #description-view .snapshot-page-button:disabled { opacity: .35; cursor: default; }
 #description-view .snapshot-page-button:not(:disabled):hover { color: var(--blue); }
 #description-view .snapshot-page-dots { text-align: center; }
-/* Text view has six full-size records; image view restores original size tiers. */
+
 @media (min-width: 701px) {
   #description-view .snapshot-archive.text-page { grid-template-columns: repeat(3,minmax(0,1fr)); }
   #description-view .snapshot-archive.text-page > .snapshot-item { grid-column: span 1 !important; }
@@ -639,20 +642,20 @@ body:has(.webcam-info-overlay:hover) .webcam-info-overlay { pointer-events:auto;
 }
 #description-view .snapshot-archive.text-page .snapshot-item .snapshot { display: none; }
 #description-view .snapshot-archive.text-page .snapshot-item { overflow: hidden; }
-#description-view .snapshot-archive.show-images .snapshot-item { aspect-ratio: auto; }
-#description-view .snapshot-archive.show-images .snapshot-item .snapshot { display:block; height:auto; object-fit:contain; }
+#description-view .snapshot-archive.show-images .snapshot-item { aspect-ratio: 3 / 2; }
+#description-view .snapshot-archive.show-images .snapshot-item .snapshot { display:block; position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 @media (max-width:700px) {
   #description-view .snapshot-pagination { column-gap: 9px; font-size: 14px; }
 }
 
-/* Underline the one-week navigation controls only */
+
 #description-view .snapshot-page-button[aria-label="Previous week"],
 #description-view .snapshot-page-button[aria-label="Next week"] {
   text-decoration: underline;
 }
 
 
-/* Live webcam follows the archive's Text / snapshots toggle */
+/* Live webcam follows the archive's Text / Snapshots toggle. */
 #description-view .live-snapshot-card {
   position: relative;
   aspect-ratio: 1.5;
@@ -685,8 +688,7 @@ body:has(.webcam-info-overlay:hover) .webcam-info-overlay { pointer-events:auto;
   #description-view .live-snapshot-metrics { font-size: min(36px, 2.7vw); }
 }
 
-/* In text mode, hovering over any record temporarily reveals its photograph.
-   Moving away restores the date, time and snowfall without changing modes.d */
+
 @media (hover: hover) and (pointer: fine) {
   #description-view .snapshot-archive.text-page .snapshot-item:hover > .snapshot {
     display: block;
@@ -706,6 +708,7 @@ body:has(.webcam-info-overlay:hover) .webcam-info-overlay { pointer-events:auto;
   }
 }
 
+
 footer:hover > #about,
 footer:hover > #powered-by,
 footer:hover > #clock,
@@ -720,6 +723,7 @@ footer:focus-within > .webcam-info-overlay {
   pointer-events: auto;
 }
 
+/* Keep the homepage bio visible in the description view. */
 #description-view .description-bio {
   margin: 0 0 1em 0;
   padding: 0;
@@ -733,7 +737,7 @@ footer:focus-within > .webcam-info-overlay {
   }
 }
 
-/* Circadian preview and project navigation */
+
 #description-view .wip-label { color: inherit; }
 .description-projects-toggle { display:block; margin: 0 0 16px; }
 .home-circadian-description { display:none; color:#888; text-decoration:none; max-width:390px; }
@@ -745,7 +749,7 @@ footer:focus-within > .webcam-info-overlay {
 .projects-open .column-left:has(.home-webcam #webcam-container:hover) .home-circadian-description { color:var(--blue); }
 
 
-
+/* Match the bio and Circadian preview width to the archive on mobile. */
 @media (max-width: 800px) {
   .column-left > p,
   .home-circadian-description {
@@ -754,6 +758,7 @@ footer:focus-within > .webcam-info-overlay {
   }
 }
 
+/* Recent sunset preview, directly below the live webcam. */
 .circadian-see-more { display:block; margin-top:16px; color:inherit; }
 #recent-snapshot-preview { display:none; }
 .projects-open #recent-snapshot-preview:not([hidden]) {
@@ -762,13 +767,13 @@ footer:focus-within > .webcam-info-overlay {
 .projects-open:has(#recent-snapshot-preview:not([hidden])) .home-webcam { margin-bottom:0; }
 #recent-snapshot-preview a, #recent-snapshot-preview img { display:block; width:100%; height:auto; }
 
-
+/* Keep the left column scrollable without a visible scrollbar. */
 .projects-open .column-left { scrollbar-width: none; -ms-overflow-style: none; }
 .projects-open .column-left::-webkit-scrollbar { display: none; width: 0; height: 0; }
 .projects-open .home-circadian-description { display: block; }
 #recent-snapshot-preview[hidden], .circadian-see-more[hidden] { display: none !important; }
 
-
+/* Numbered weekday labels beside the recent sunset photographs. */
 #recent-snapshot-preview .recent-snapshot-row {
   display: grid;
   grid-template-columns: minmax(0, 140px) minmax(0, 1fr);
@@ -825,9 +830,9 @@ footer:focus-within > .webcam-info-overlay {
   width: calc(140px + 1em);
 }
 
-
+/* Tokens: black surround separates white media panels. */
 .media-set[data-media="tokens"] {
-  background: none;
+  background: #000;
   padding: 10px;
   box-sizing: border-box;
 }
@@ -836,4 +841,84 @@ footer:focus-within > .webcam-info-overlay {
   background: #000;
   padding: 10px;
   box-sizing: border-box;
+}
+
+
+.project-entry h2 { margin-bottom: 0; }
+.project-entry p { display: none; }
+.project-entry.is-expanded h2 { margin-bottom: 18px; }
+.project-entry.is-expanded p { display: block; }
+
+/* Keep project descriptions black, including on hover and selection. */
+.project-entry p { color: #000; }
+
+
+#description-view .snapshot-archive .snapshot-item.image-unavailable > .snapshot { visibility: hidden; }
+#description-view .snapshot-archive.show-images .snapshot-item.image-unavailable { background: #f2f2f2; }
+#description-view .snapshot-archive.text-page .snapshot-item.image-unavailable > .snapshot-metrics { display: flex; }
+
+/* Crop the timestamp strip from the live feed only (not archived sunsets). */
+:root { --live-webcam-cropped-ratio: 1.5 / 0.93; }
+#webcam {
+  aspect-ratio: var(--live-webcam-cropped-ratio);
+  object-fit: cover;
+  object-position: center top;
+}
+#description-view .live-snapshot-card {
+  aspect-ratio: var(--live-webcam-cropped-ratio);
+}
+#description-view .live-snapshot-card > #live-snapshot {
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Homepage live feed: visible only within the daily solar window. */
+body:not(.home-webcam-daylight) #site-shell:not(.projects-open) .home-webcam {
+  display: none !important;
+}
+
+/* Match all archived sunset photographs to the live webcam crop. */
+#description-view .snapshot-archive .snapshot-item,
+#description-view .snapshot-archive.show-images .snapshot-item {
+  aspect-ratio: var(--live-webcam-cropped-ratio);
+}
+#description-view .snapshot-archive .snapshot-item > .snapshot {
+  object-fit: cover;
+  object-position: center top;
+}
+#recent-snapshot-preview .recent-snapshot-row img {
+  aspect-ratio: var(--live-webcam-cropped-ratio);
+  object-fit: cover;
+  object-position: center top;
+}
+
+
+/* Two synchronized crops from the same sunset time-lapse. */
+#description-view .description-lapse-crops {
+  position: relative;
+  width: 180px;
+  max-width: 100%;
+  display: grid;
+  /* gap: 2px; */
+  margin: 0 0 16px;
+}
+#description-view .description-lapse-crops canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+#description-view .description-sunset-lapse {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+#description-view .playback-blocked .description-sunset-lapse {
+  position: static;
+  width: 100%;
+  height: auto;
+  opacity: 1;
+  pointer-events: auto;
 }
