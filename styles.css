@@ -896,17 +896,17 @@ body:not(.home-webcam-daylight) #site-shell:not(.projects-open) .home-webcam {
 /* Two synchronized crops from the same sunset time-lapse. */
 #description-view .description-lapse-crops {
   position: relative;
-  width: 180px;
+  width: 140px;
   max-width: 100%;
   display: grid;
-  /* gap: 2px; */
+  gap: 4px;
   margin: 0 0 16px;
 }
 #description-view .description-lapse-crops canvas {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 #description-view .description-sunset-lapse {
   position: absolute;

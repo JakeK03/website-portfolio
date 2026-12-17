@@ -925,6 +925,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     footer.style.backgroundColor = backgroundColor;
+    updateCircadianFavicon(backgroundColor);
   }
 
   function updateWebcam() {
@@ -935,6 +936,25 @@ document.addEventListener("DOMContentLoaded", () => {
       "https://www.timberlinelodge.com/snowcameras//palmerbottom.jpg?nocache=" +
       Date.now();
   }
+
+  // Use the same color as the circadian footer, without loading webcam imagery.
+  const favicon = document.getElementById("circadian-favicon");
+  const faviconCanvas = document.createElement("canvas");
+  faviconCanvas.width = faviconCanvas.height = 64;
+  const faviconContext = faviconCanvas.getContext("2d");
+  let lastFaviconColor = "";
+  function updateCircadianFavicon(color) {
+    if (!favicon || !faviconContext || !color || color === lastFaviconColor) return;
+    faviconContext.fillStyle = color;
+    faviconContext.fillRect(0, 0, 64, 64);
+    favicon.href = faviconCanvas.toDataURL("image/png");
+    lastFaviconColor = color;
+  }
+  const initialFooter = document.querySelector("footer");
+  if (initialFooter) updateCircadianFavicon(getComputedStyle(initialFooter).backgroundColor);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) updateBackgroundColor();
+  });
 
   updateClock();
   updateWebcam();
