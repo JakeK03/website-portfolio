@@ -944,18 +944,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const faviconContext = faviconCanvas.getContext("2d");
   let lastFaviconColor = "";
   function updateCircadianFavicon(color) {
-  if (!favicon || !faviconContext || !color || color === lastFaviconColor) return;
-
-  faviconContext.clearRect(0, 0, 64, 64);
-  faviconContext.fillStyle = color;
-
-  faviconContext.beginPath();
-  faviconContext.arc(32, 32, 30, 0, Math.PI * 2);
-  faviconContext.fill();
-
-  favicon.href = faviconCanvas.toDataURL("image/png");
-  lastFaviconColor = color;
-}
+    if (!favicon || !faviconContext || !color || color === lastFaviconColor) return;
+    faviconContext.fillStyle = color;
+    faviconContext.fillRect(0, 0, 64, 64);
+    favicon.href = faviconCanvas.toDataURL("image/png");
+    lastFaviconColor = color;
+  }
   const initialFooter = document.querySelector("footer");
   if (initialFooter) updateCircadianFavicon(getComputedStyle(initialFooter).backgroundColor);
   document.addEventListener("visibilitychange", () => {
@@ -980,6 +974,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Single-page navigation. Hash URLs work with GitHub Pages on refresh.
   const descriptionView = document.getElementById("description-view");
   const mainView = document.getElementById("site-shell");
+  /* Sunset lapse temporarily disabled.
   const sunsetLapse = document.createElement("video");
   sunsetLapse.className = "description-sunset-lapse";
   sunsetLapse.muted = true;
@@ -1017,12 +1012,15 @@ document.addEventListener("DOMContentLoaded", () => {
     lapseFrame = requestAnimationFrame(drawLapse);
   }
 
+  */
+
   function applyView() {
     const isDescription = window.location.hash === "#description";
     if (isDescription && projectsOpen) setProjectsOpen(false);
     document.body.classList.toggle("view-description", isDescription);
     if (descriptionView) descriptionView.hidden = !isDescription;
     if (mainView) mainView.hidden = isDescription;
+    /* Sunset lapse playback temporarily disabled.
     if (isDescription) {
       if (!sunsetLapse.getAttribute("src")) sunsetLapse.src = "photos/web/website_sunset_lapse.mp4";
       sunsetLapse.play().catch(() => { lapsePreview.classList.add("playback-blocked"); sunsetLapse.controls = true; });
@@ -1032,6 +1030,7 @@ document.addEventListener("DOMContentLoaded", () => {
       sunsetLapse.pause();
       cancelAnimationFrame(lapseFrame);
     }
+    */
 
     document.title = isDescription ? "Jake Kuerbis — Circadian Rhythm" : "Jake Kuerbis";
     window.scrollTo(0, 0);

@@ -893,7 +893,8 @@ body:not(.home-webcam-daylight) #site-shell:not(.projects-open) .home-webcam {
 }
 
 
-/* Two synchronized crops from the same sunset time-lapse. */
+/* Sunset lapse styles temporarily disabled.
+Two synchronized crops from the same sunset time-lapse.
 #description-view .description-lapse-crops {
   position: relative;
   width: 140px;
@@ -922,3 +923,5 @@ body:not(.home-webcam-daylight) #site-shell:not(.projects-open) .home-webcam {
   opacity: 1;
   pointer-events: auto;
 }
+
+*/
